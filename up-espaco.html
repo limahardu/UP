@@ -100,8 +100,8 @@
   /* HERO */
   .hero {
     min-height: 100vh;
-    padding: 140px 20px 80px;
-    display: flex; align-items: center; justify-content: center;
+    padding: 80px 0 0;
+    display: flex; align-items: stretch; justify-content: center;
     position: relative; overflow: hidden;
   }
 
@@ -131,7 +131,37 @@
 
   .hero-inner {
     position: relative; z-index: 1;
-    max-width: 900px; text-align: center;
+    max-width: 1200px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; align-items: stretch;
+    min-height: calc(100vh - 80px);
+  }
+  .hero-content {
+    text-align: left;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-right: 60px;
+  }
+  .hero-image {
+    position: relative;
+    min-height: 560px;
+  }
+  .hero-image img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right,  #F0E6FF 0%, transparent 50%),
+      linear-gradient(to bottom, #F0E6FF 0%, transparent 25%),
+      linear-gradient(to top,    #F0E6FF 0%, transparent 25%),
+      linear-gradient(to left,   #F0E6FF 0%, transparent 15%);
+  }
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+    .hero-content { text-align: center; padding-right: 0; }
+    .hero-image { min-height: 300px; aspect-ratio: 4/3; position: relative; }
   }
 
   .hero-badge {
@@ -177,12 +207,12 @@
   .hero-sub {
     font-size: clamp(1rem, 2vw, 1.2rem);
     color: var(--texto-suave); max-width: 600px;
-    margin: 0 auto 40px; font-weight: 300; line-height: 1.7;
+    margin: 0 0 40px; font-weight: 300; line-height: 1.7;
     animation: fadeUp 0.7s ease 0.3s both;
   }
 
   .hero-actions {
-    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap;
     animation: fadeUp 0.7s ease 0.45s both;
   }
 
@@ -216,7 +246,7 @@
   }
 
   .hero-stats {
-    display: flex; justify-content: center; gap: 48px;
+    display: flex; justify-content: flex-start; gap: 48px;
     margin-top: 64px; flex-wrap: wrap;
     animation: fadeUp 0.7s ease 0.6s both;
   }
@@ -537,7 +567,8 @@
     .nav-links { display: none; }
     .sobre-grid, .loc-grid { grid-template-columns: 1fr; gap: 40px; }
     .sobre-numeros { grid-template-columns: 1fr 1fr; }
-    .hero { padding: 120px 20px 60px; }
+    .hero { padding: 80px 0 0; }
+    .hero-content { padding: 20px 20px 40px; }
     .hero-stats { gap: 28px; }
     section { padding: 60px 20px; }
     .depo-grid { grid-template-columns: 1fr; }
@@ -565,8 +596,9 @@
     <li><a href="#depoimentos">Depoimentos</a></li>
     <li><a href="#contato">Contato</a></li>
     <li><a href="profissionais.html">Profissionais</a></li>
+    <li><a href="espaco.html">Espaço</a></li>
   </ul>
-  <a href="https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20UP%20Espaço%20Terapêutico." class="nav-cta" target="_blank" rel="noopener" aria-label="Agendar consulta pelo WhatsApp">Agendar consulta</a>
+  <a href="https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20UP%20Espaço%20Terapêutico." class="nav-cta" target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">Agendar avaliação</a>
 </nav>
 
 <!-- HERO -->
@@ -577,6 +609,7 @@
     <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
   </div>
   <div class="hero-inner">
+    <div class="hero-content" style="padding: 120px 0 80px 40px; max-width: 580px; margin-left: auto;">
     <h1>Cuidar é o primeiro passo para <span class="destaque">transformar</span> <em>vidas</em></h1>
     <p class="hero-sub">Atendimento humanizado para todas as idades em Pinhais-PR. Psicologia, Fonoaudiologia, Terapia Ocupacional, Fisioterapia e muito mais.</p>
     <div class="hero-actions">
@@ -599,6 +632,10 @@
         <div class="stat-num">100%</div>
         <div class="stat-label">Atendimento humanizado</div>
       </div>
+    </div>
+    </div><!-- fim hero-content -->
+    <div class="hero-image">
+      <img src="Banco/image/Local/Area Externa.jpg" alt="Fachada da UP Espaço Terapêutico e Pedagógico em Pinhais">
     </div>
   </div>
 </section>
@@ -697,6 +734,7 @@
       <span class="section-tag">Conheça nosso espaço</span>
       <h2 class="section-title">Ambiente pensado para você</h2>
       <p class="section-sub" style="margin:0 auto;">Espaço acolhedor, moderno e preparado para receber pacientes de todas as idades.</p>
+      <a href="espaco.html" style="display:inline-block;margin-top:24px;padding:12px 32px;border:2px solid var(--roxo);border-radius:100px;color:var(--roxo);font-size:0.875rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:background 0.28s,color 0.28s;" onmouseover="this.style.background='var(--roxo)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--roxo)'">Ver todas as fotos →</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" class="animar animar-2">
       <div style="grid-column:span 2;border-radius:20px;overflow:hidden;aspect-ratio:16/9;">
@@ -726,8 +764,11 @@
       <div class="sobre-text animar">
         <span class="section-tag">Quem somos</span>
         <h2 class="section-title">A UP Espaço Terapêutico e Pedagógico</h2>
-        <p>Somos uma clínica multidisciplinar localizada em Pinhais, Paraná, dedicada ao atendimento humanizado para todas as idades. Nossa missão é promover o desenvolvimento, bem-estar e qualidade de vida de cada pessoa que nos procura.</p>
-        <p>Com uma equipe de 18 especialistas qualificados e uma abordagem integrativa, oferecemos psicologia, fonoaudiologia, terapia ocupacional, fisioterapia, psicopedagogia, neuropsicologia, neuropsicopedagogia e aulas de inglês.</p>
+        <p>Somos uma clínica multidisciplinar em Pinhais/PR, dedicada ao cuidado humanizado em todas as fases da vida.</p>
+        <p>Nossa missão é oferecer um atendimento especializado e integrado, promovendo o desenvolvimento, a autonomia, o bem-estar e a qualidade de vida de cada pessoa que nos procura.</p>
+        <p>Acreditamos no potencial único de cada indivíduo e, por isso, realizamos um trabalho individualizado, respeitando histórias, necessidades e singularidades.</p>
+        <p>Contamos com uma equipe multidisciplinar qualificada e uma abordagem interdisciplinar, oferecendo serviços em psicologia, fonoaudiologia, terapia ocupacional, fisioterapia, psicopedagogia, neuropsicologia, neuropsicopedagogia e aulas de inglês.</p>
+        <p>Aqui, cada atendimento é pensado com propósito, acolhimento e compromisso com resultados reais.</p>
         <div class="sobre-info">
           <div class="sobre-info-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
@@ -865,7 +906,7 @@
 <section class="cta-final" aria-label="Chamada para ação">
   <div class="container">
     <h2 class="animar">Pronto para dar o<br>primeiro passo?</h2>
-    <p class="animar animar-2">Entre em contato agora e agende sua consulta. Nossa equipe está pronta para te atender com carinho e profissionalismo.</p>
+    <p class="animar animar-2">Entre em contato agora e agende sua avaliação. Nossa equipe está pronta para te atender com carinho e profissionalismo.</p>
     <div class="animar animar-3">
       <a href="https://wa.me/5541985014138?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20na%20UP%20Espaço%20Terapêutico." target="_blank" rel="noopener" class="btn-whatsapp" aria-label="Agendar consulta pelo WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.086.536 4.045 1.477 5.757L.057 23.882a.5.5 0 0 0 .612.612l6.105-1.42A11.93 11.93 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.493-5.192-1.357l-.372-.218-3.86.898.913-3.86-.224-.381A9.944 9.944 0 0 1 2 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
