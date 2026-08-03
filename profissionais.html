@@ -162,6 +162,28 @@
   }
   .agendar-btn:hover { background: var(--roxo); color: white; border-color: var(--roxo); }
 
+  .admin-toolbar { position: fixed; top: 90px; right: 20px; z-index: 110; }
+  .admin-toggle, .admin-actions button, .admin-panel button {
+    border: 0; border-radius: 999px; background: var(--roxo); color: white; cursor: pointer; font-weight: 700; padding: 10px 18px; box-shadow: 0 8px 24px rgba(91,45,142,0.22);
+  }
+  .admin-toggle:hover, .admin-actions button:hover, .admin-panel button:hover { background: var(--roxo-claro); }
+  .admin-panel {
+    position: fixed; top: 140px; right: 20px; width: min(92vw, 420px); max-height: calc(100vh - 170px); overflow: auto; background: white; border-radius: 24px; box-shadow: 0 24px 80px rgba(74,44,110,0.22); padding: 20px; z-index: 120; border: 1px solid rgba(91,45,142,0.12);
+  }
+  .admin-panel[hidden] { display: none; }
+  .admin-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .admin-panel h3 { color: var(--roxo); font-size: 1.05rem; }
+  .admin-panel label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 10px; }
+  .admin-panel input, .admin-panel select, .admin-panel textarea {
+    border: 1px solid rgba(74,44,110,0.16); border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--texto); background: #fcf9ff;
+  }
+  .admin-panel .upload-box {
+    border: 1px dashed rgba(91,45,142,0.28); border-radius: 12px; padding: 12px; background: #fcf9ff; margin-bottom: 10px;
+  }
+  .admin-panel textarea { min-height: 110px; resize: vertical; }
+  .admin-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  #admin-status { font-size: 0.86rem; color: var(--texto-suave); }
+
   footer { background: var(--roxo); color: rgba(255,255,255,0.7); text-align: center; padding: 40px 20px; }
   footer .footer-logo { font-family: 'Lato', sans-serif; font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 12px; }
   footer .footer-logo span { color: var(--amarelo); }
@@ -213,6 +235,51 @@
   </ul>
   <a href="https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20UP%20Espaço%20Terapêutico." class="nav-cta" target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">Agendar avaliação</a>
 </nav>
+
+<div class="admin-toolbar">
+  <button type="button" class="admin-toggle" id="toggle-admin">Editar profissionais</button>
+</div>
+
+<div class="admin-panel" id="admin-panel" hidden>
+  <div class="admin-panel-header">
+    <h3>Painel de edição</h3>
+    <button type="button" id="close-admin" aria-label="Fechar painel">×</button>
+  </div>
+  <label>Profissional
+    <select id="prof-select"></select>
+  </label>
+  <label>Nome
+    <input type="text" id="prof-nome">
+  </label>
+  <label>Cargo
+    <input type="text" id="prof-cargo">
+  </label>
+  <label>CRP / Registro
+    <input type="text" id="prof-crp">
+  </label>
+  <label>Especialidade
+    <input type="text" id="prof-especialidade">
+  </label>
+  <label>Foto (URL)
+    <input type="text" id="prof-foto">
+  </label>
+  <div class="upload-box">
+    <label>Enviar nova foto
+      <input type="file" id="prof-image-upload" accept="image/*">
+    </label>
+    <div style="margin-top:8px;font-size:0.8rem;color:var(--texto-suave);">A imagem será enviada para a pasta do site e o link será atualizado automaticamente.</div>
+  </div>
+  <label>WhatsApp (link)
+    <input type="text" id="prof-whatsapp">
+  </label>
+  <label>Descrição
+    <textarea id="prof-bio"></textarea>
+  </label>
+  <div class="admin-actions">
+    <button type="button" id="save-prof">Salvar alterações</button>
+    <span id="admin-status">As mudanças ficam salvas no backend do site.</span>
+  </div>
+</div>
 
 <div class="page-hero">
   <span class="section-tag">Quem cuida de você</span>
@@ -550,7 +617,162 @@ const observer = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.1 });
-document.querySelectorAll('.animar').forEach(el => observer.observe(el));
+
+let profissionaisData = { profissionais: [] };
+let currentProfId = '';
+
+function getCtaText(especialidade) {
+  if (especialidade === 'Aulas de Inglês') return 'Saber mais →';
+  return 'Agendar consulta →';
+}
+
+function renderProfissionais() {
+  const sectionMap = {
+    psicologia: 'Psicologia',
+    neuropsicologia: 'Neuropsicologia',
+    psicopedagogia: 'Psicopedagogia',
+    fonoaudiologia: 'Fonoaudiologia',
+    ingles: 'Aulas de Inglês',
+    fisioterapia: 'Fisioterapia',
+    'terapia-ocupacional': 'Terapia Ocupacional'
+  };
+
+  document.querySelectorAll('.especialidade-section').forEach((section) => {
+    const grid = section.querySelector('.prof-grid');
+    if (!grid) return;
+
+    const especialidade = sectionMap[section.id] || '';
+    const lista = profissionaisData.profissionais.filter((prof) => prof.especialidade === especialidade);
+
+    grid.innerHTML = '';
+    if (!lista.length) {
+      grid.innerHTML = '<p style="color:var(--texto-suave)">Nenhum profissional cadastrado ainda.</p>';
+      return;
+    }
+
+    lista.forEach((prof, index) => {
+      const card = document.createElement('div');
+      card.className = `prof-card animar animar-${(index % 4) + 2}`;
+      card.innerHTML = `
+        <div class="prof-card-top">
+          <img src="${prof.foto || 'Banco/image/placeholder.jpg'}" alt="${prof.nome}" class="prof-foto">
+          <div class="prof-info">
+            <p class="prof-nome">${prof.nome}</p>
+            <p class="prof-cargo">${prof.cargo}</p>
+            ${prof.crp ? `<p class="prof-crp">${prof.crp}</p>` : ''}
+          </div>
+        </div>
+        <p class="prof-bio">${prof.bio}</p>
+        <a href="${prof.whatsapp || 'https://wa.me/5541985014138'}" target="_blank" rel="noopener" class="agendar-btn">${prof.ctaLabel || getCtaText(prof.especialidade)}</a>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  document.querySelectorAll('.animar').forEach(el => observer.observe(el));
+}
+
+async function carregarProfissionais() {
+  try {
+    const response = await fetch('/api/profissionais', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Erro ao carregar');
+    profissionaisData = await response.json();
+    renderProfissionais();
+    popularSelect();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function popularSelect() {
+  const select = document.getElementById('prof-select');
+  if (!select) return;
+  select.innerHTML = '';
+  profissionaisData.profissionais.forEach((prof) => {
+    const option = document.createElement('option');
+    option.value = prof.id;
+    option.textContent = `${prof.nome} · ${prof.especialidade}`;
+    select.appendChild(option);
+  });
+  if (profissionaisData.profissionais.length) {
+    currentProfId = profissionaisData.profissionais[0].id;
+    select.value = currentProfId;
+    preencherFormulario();
+  }
+}
+
+function preencherFormulario() {
+  const prof = profissionaisData.profissionais.find((item) => item.id === currentProfId);
+  if (!prof) return;
+  document.getElementById('prof-nome').value = prof.nome || '';
+  document.getElementById('prof-cargo').value = prof.cargo || '';
+  document.getElementById('prof-crp').value = prof.crp || '';
+  document.getElementById('prof-especialidade').value = prof.especialidade || '';
+  document.getElementById('prof-foto').value = prof.foto || '';
+  document.getElementById('prof-whatsapp').value = prof.whatsapp || '';
+  document.getElementById('prof-bio').value = prof.bio || '';
+}
+
+async function salvarProfissional() {
+  const prof = profissionaisData.profissionais.find((item) => item.id === currentProfId);
+  if (!prof) return;
+
+  prof.nome = document.getElementById('prof-nome').value;
+  prof.cargo = document.getElementById('prof-cargo').value;
+  prof.crp = document.getElementById('prof-crp').value;
+  prof.especialidade = document.getElementById('prof-especialidade').value;
+  prof.foto = document.getElementById('prof-foto').value;
+  prof.whatsapp = document.getElementById('prof-whatsapp').value;
+  prof.bio = document.getElementById('prof-bio').value;
+
+  const inputFile = document.getElementById('prof-image-upload');
+  if (inputFile && inputFile.files && inputFile.files[0]) {
+    const formData = new FormData();
+    formData.append('image', inputFile.files[0]);
+    formData.append('profId', prof.id);
+    const uploadResponse = await fetch('/api/upload-image', { method: 'POST', body: JSON.stringify({ file: await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.readAsDataURL(inputFile.files[0]); }), fileName: inputFile.files[0].name }) });
+    const uploadData = await uploadResponse.json();
+    if (!uploadResponse.ok || !uploadData.ok) {
+      document.getElementById('admin-status').textContent = 'Falha ao enviar a imagem.';
+      return;
+    }
+    prof.foto = uploadData.path;
+  }
+
+  const response = await fetch('/api/profissionais', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profissionais: profissionaisData.profissionais })
+  });
+
+  const status = document.getElementById('admin-status');
+  if (!response.ok) {
+    status.textContent = 'Não foi possível salvar no momento.';
+    return;
+  }
+
+  status.textContent = 'Alteração salva com sucesso.';
+  renderProfissionais();
+}
+
+const toggleButton = document.getElementById('toggle-admin');
+const closeButton = document.getElementById('close-admin');
+const panel = document.getElementById('admin-panel');
+const select = document.getElementById('prof-select');
+
+toggleButton?.addEventListener('click', () => {
+  panel.hidden = !panel.hidden;
+});
+closeButton?.addEventListener('click', () => {
+  panel.hidden = true;
+});
+select?.addEventListener('change', (event) => {
+  currentProfId = event.target.value;
+  preencherFormulario();
+});
+document.getElementById('save-prof')?.addEventListener('click', salvarProfissional);
+
+carregarProfissionais();
 </script>
 
 </body>

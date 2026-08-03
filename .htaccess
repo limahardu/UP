@@ -1,0 +1,37 @@
+# Habilitar índice de diretório (index files)
+<IfModule mod_dir.c>
+    DirectoryIndex index.html index.php index.htm
+</IfModule>
+
+# Permitir acesso a arquivos PHP
+<FilesMatch "\.(php|html|htm)$">
+    Allow from all
+</FilesMatch>
+
+# Ativar PHP
+<IfModule mod_php.c>
+    php_value register_globals off
+    php_flag display_errors on
+</IfModule>
+
+# Permitir acesso ao diretório api
+<Directory /public_html/api>
+    Allow from all
+    Options +Indexes
+</Directory>
+
+# Permitir acesso ao diretório uploads
+<Directory /public_html/uploads>
+    Allow from all
+    Options +Indexes
+</Directory>
+
+# Cache control para arquivos estáticos
+<FilesMatch "\.(jpg|jpeg|png|gif|ico|css|js|woff|woff2)$">
+    Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>
+
+# Remover a proteção de acesso
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>

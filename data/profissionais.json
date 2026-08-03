@@ -1,0 +1,163 @@
+{
+  "profissionais": [
+    {
+      "id": "amanda-moraes-dos-santos",
+      "nome": "Amanda Moraes dos Santos",
+      "cargo": "Psicóloga",
+      "crp": "CRP 08/35873",
+      "bio": "Experiência em avaliação diagnóstica de crianças e adolescentes, especializada em aplicação e interpretação de testes cognitivos, desenvolvimento de habilidades sociais, autismo e transtornos comportamentais, como o Transtorno Opositivo Desafiador (TOD).",
+      "foto": "Banco/image/Pasted image 20260417195128.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20psicóloga%20Amanda%20Moraes.",
+      "especialidade": "Psicologia",
+      "sectionTitle": "Psicólogos",
+      "sectionSubtitle": "Acompanhamento psicológico com foco em bem-estar emocional e saúde mental para todas as idades."
+    },
+    {
+      "id": "lorane-thereza-de-souza",
+      "nome": "Lorane Thereza de Souza",
+      "cargo": "Psicóloga",
+      "crp": "CRP 08/46266",
+      "bio": "Atuação clínica do público infantil ao adulto, baseada na abordagem humanista, com foco na valorização da singularidade de cada indivíduo. Experiência em ABA, TEA, TCC e avaliações diagnósticas, com ênfase em educação infantil inclusiva.",
+      "foto": "Banco/image/Pasted image 20260417195203.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20psicóloga%20Lorane%20Thereza.",
+      "especialidade": "Psicologia",
+      "sectionTitle": "Psicólogos",
+      "sectionSubtitle": "Acompanhamento psicológico com foco em bem-estar emocional e saúde mental para todas as idades."
+    },
+    {
+      "id": "renata-santos-desplanches",
+      "nome": "Renata Santos Desplanches",
+      "cargo": "Psicóloga",
+      "crp": "CRP 08/46954",
+      "bio": "Atuação em Psicologia Clínica (infantil, adolescente e adulto), Psicologia Escolar e Avaliação Psicológica e Psicoeducacional. Experiência em saúde mental, ABA e TEA, aplicação de instrumentos como WISC-IV e BPA, além de educação infantil inclusiva.",
+      "foto": "Banco/image/Pasted image 20260417195235.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20psicóloga%20Renata%20Desplanches.",
+      "especialidade": "Psicologia",
+      "sectionTitle": "Psicólogos",
+      "sectionSubtitle": "Acompanhamento psicológico com foco em bem-estar emocional e saúde mental para todas as idades."
+    },
+    {
+      "id": "josiel-dos-santos-ferreira",
+      "nome": "Josiel dos Santos Ferreira",
+      "cargo": "Psicólogo & Neuropsicólogo",
+      "bio": "Atuação especializada em Terapia Cognitivo-Comportamental (TCC) e Neuropsicologia Clínica. Avaliações psicológicas e neuropsicológicas em todas as idades, com intervenções baseadas em ABA. Experiência em dependência química, ansiedade, depressão, transtornos do impulso e terapia de casal.",
+      "foto": "Banco/image/Pasted image 20260417195256.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20o%20psicólogo%20Josiel%20Ferreira.",
+      "especialidade": "Neuropsicologia",
+      "sectionTitle": "Neuropsicólogo",
+      "sectionSubtitle": "Avaliação e reabilitação neuropsicológica com abordagem baseada em evidências científicas."
+    },
+    {
+      "id": "elaine-leila-godinho-pereira",
+      "nome": "Elaine Leila Godinho Pereira",
+      "cargo": "Neuropsicopedagoga",
+      "bio": "Especialista em Educação Especial e Inclusiva, psicopedagogia clínica e neuropsicopedagogia. Atua com avaliações diagnósticas, intervenções, reforço escolar e dificuldades de aprendizagem, com foco em TEA, TDAH e dislexia.",
+      "foto": "Banco/image/elaine.jpg",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20neuropsicopedagoga%20Elaine%20Godinho.",
+      "especialidade": "Psicopedagogia",
+      "sectionTitle": "Psicopedagogas",
+      "sectionSubtitle": "Apoio especializado no processo de aprendizagem, identificando e trabalhando dificuldades de forma personalizada."
+    },
+    {
+      "id": "alessandra-alves",
+      "nome": "Alessandra Alves",
+      "cargo": "Psicopedagoga & Neuropsicopedagoga",
+      "bio": "Formação em educação especial inclusiva, psicopedagogia clínica, neuropsicopedagogia clínica e psicanálise clínica. Especialização em TDAH, autismo e dislexia, com experiência em terapia ABA, psicomotricidade relacional, terapia floral e avaliações diagnósticas.",
+      "foto": "Banco/image/Pasted image 20260417195312.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20psicopedagoga%20Alessandra%20Alves.",
+      "especialidade": "Psicopedagogia",
+      "sectionTitle": "Psicopedagogas",
+      "sectionSubtitle": "Apoio especializado no processo de aprendizagem, identificando e trabalhando dificuldades de forma personalizada."
+    },
+    {
+      "id": "liliane-serafim",
+      "nome": "Liliane Serafim",
+      "cargo": "Psicopedagoga",
+      "bio": "Graduada em Pedagogia e Letras, pós-graduada em Psicopedagogia, Psicologia Educacional e Educação Especial, mestranda em Educação Inclusiva (UFPR). Atua com avaliação psicopedagógica, reforço escolar e dificuldades de aprendizagem, com experiência em TEA, dislexia, discalculia e AH/SD.",
+      "foto": "Banco/image/Pasted image 20260417195330.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20psicopedagoga%20Liliane%20Serafim.",
+      "especialidade": "Psicopedagogia",
+      "sectionTitle": "Psicopedagogas",
+      "sectionSubtitle": "Apoio especializado no processo de aprendizagem, identificando e trabalhando dificuldades de forma personalizada."
+    },
+    {
+      "id": "eliza-barrichello",
+      "nome": "Eliza Barrichello",
+      "cargo": "Fonoaudióloga",
+      "crp": "CRFa 37133",
+      "bio": "Graduada em Fonoaudiologia, com formação em Magistério e pós-graduação em Autismo. Atua de forma humanista com experiência em comunicação suplementar e alternativa (CSA/CAA) e processamento auditivo, considerando as necessidades individuais de cada paciente.",
+      "foto": "Banco/image/Pasted image 20260417195351.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20fonoaudióloga%20Eliza%20Barrichello.",
+      "especialidade": "Fonoaudiologia",
+      "sectionTitle": "Fonoaudiólogas",
+      "sectionSubtitle": "Avaliação e terapia da linguagem, fala, voz e comunicação para crianças e adultos."
+    },
+    {
+      "id": "aline-nichetti",
+      "nome": "Aline Nichetti",
+      "cargo": "Fonoaudióloga",
+      "crp": "CRFa 0973703",
+      "bio": "Pós-graduada em Psicopedagogia Clínica e Institucional, com atuação em linguagem oral e escrita, fluência, motricidade orofacial, voz e deglutição. Experiência em processamento auditivo central, apraxia de fala, paralisia facial, ATM, reabilitação neurológica (AVC) e autismo.",
+      "foto": "Banco/image/Pasted image 20260417195410.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20com%20a%20fonoaudióloga%20Aline%20Nichetti.",
+      "especialidade": "Fonoaudiologia",
+      "sectionTitle": "Fonoaudiólogas",
+      "sectionSubtitle": "Avaliação e terapia da linguagem, fala, voz e comunicação para crianças e adultos."
+    },
+    {
+      "id": "thaina-reis-osorio",
+      "nome": "Thaina Reis Osório",
+      "cargo": "Professora de Inglês",
+      "bio": "Formação em curso de idiomas pela escola Polyglot, com experiência de intercâmbio internacional de 1 ano. Experiência como professora pela CNA Pinhais, com foco em conversação e desenvolvimento prático da língua inglesa.",
+      "foto": "Banco/image/Pasted image 20260417195424.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20saber%20sobre%20as%20aulas%20de%20inglês%20com%20a%20professora%20Thaina.",
+      "especialidade": "Aulas de Inglês",
+      "sectionTitle": "Professores de Inglês",
+      "sectionSubtitle": "Ensino do idioma integrado à abordagem pedagógica e terapêutica da clínica."
+    },
+    {
+      "id": "joao-gabriel",
+      "nome": "João Gabriel",
+      "cargo": "Professor de Inglês",
+      "bio": "Fluente em inglês nas áreas de conversação e escrita, com um passe de distinção no certificado ESOL International.",
+      "foto": "Banco/image/Joao.jpg",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20saber%20sobre%20as%20aulas%20de%20inglês%20com%20o%20professor%20João%20Gabriel.",
+      "especialidade": "Aulas de Inglês",
+      "sectionTitle": "Professores de Inglês",
+      "sectionSubtitle": "Ensino do idioma integrado à abordagem pedagógica e terapêutica da clínica."
+    },
+    {
+      "id": "erika-oliveira",
+      "nome": "Erika Oliveira",
+      "cargo": "Fisioterapeuta · CREFITO 350258-F",
+      "bio": "Atendimento fisioterapêutico humanizado com atuação em reabilitação traumato-ortopédica, fisioterapia desportiva, reabilitação neurofuncional e vestibular. Experiência com pacientes pós Covid-19, trabalho em equipe multidisciplinar e acompanhamento de planos terapêuticos.",
+      "foto": "Banco/image/Erika.jpg",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20em%20fisioterapia.",
+      "especialidade": "Fisioterapia",
+      "sectionTitle": "Fisioterapeutas",
+      "sectionSubtitle": "Reabilitação física com abordagem humanizada para todas as fases da vida."
+    },
+    {
+      "id": "evelim-camargo",
+      "nome": "Evelim Camargo",
+      "cargo": "Fisioterapeuta · CREFITO 4275-37 F",
+      "bio": "Pós-graduanda em Bobath, com especialização em reabilitação neurofuncional pediátrica. Atua com eletrotermofototerapia, laser terapia, agulhamento seco (Dry Needling), liberação miofascial, massagem relaxante, Kinesiotape, ventosaterapia e Pilates (aparelho e solo).",
+      "foto": "Banco/image/Evelim.jpg",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20em%20fisioterapia.",
+      "especialidade": "Fisioterapia",
+      "sectionTitle": "Fisioterapeutas",
+      "sectionSubtitle": "Reabilitação física com abordagem humanizada para todas as fases da vida."
+    },
+    {
+      "id": "camila-facchiano-ramalho-de-oliveira",
+      "nome": "Camila Facchiano Ramalho de Oliveira",
+      "cargo": "Terapeuta Ocupacional · CREFITO 9781-TO",
+      "bio": "Especialista em Neurologia com ênfase em neuropediatria. Atua com abordagem Bobath e integração sensorial, promovendo o desenvolvimento e a autonomia de crianças com demandas neurológicas.",
+      "foto": "Banco/image/camila.png",
+      "whatsapp": "https://wa.me/5541985014138?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20em%20terapia%20ocupacional.",
+      "especialidade": "Terapia Ocupacional",
+      "sectionTitle": "Terapeuta Ocupacional",
+      "sectionSubtitle": "Promoção da autonomia e qualidade de vida com foco em neuropediatria."
+    }
+  ]
+}
