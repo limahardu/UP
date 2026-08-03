@@ -730,9 +730,9 @@ async function salvarProfissional() {
     const formData = new FormData();
     formData.append('image', inputFile.files[0]);
     formData.append('profId', prof.id);
-    const uploadResponse = await fetch('/api/upload-image', { method: 'POST', body: JSON.stringify({ file: await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.readAsDataURL(inputFile.files[0]); }), fileName: inputFile.files[0].name }) });
+    const uploadResponse = await fetch('/api/upload-image', { method: 'POST', body: formData });
     const uploadData = await uploadResponse.json();
-    if (!uploadResponse.ok || !uploadData.ok) {
+    if (!uploadResponse.ok || !uploadData.success) {
       document.getElementById('admin-status').textContent = 'Falha ao enviar a imagem.';
       return;
     }

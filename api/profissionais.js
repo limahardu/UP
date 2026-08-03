@@ -1,9 +1,9 @@
-import fs from 'fs';
-import path from 'path';
+const fs = require('fs');
+const path = require('path');
 
 const dataPath = path.join(process.cwd(), 'data', 'profissionais.json');
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // Habilitar CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -43,4 +43,4 @@ export default async function handler(req, res) {
     console.error('Erro:', error);
     res.status(500).json({ error: error.message });
   }
-}
+};

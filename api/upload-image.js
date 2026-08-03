@@ -1,18 +1,11 @@
-import fs from 'fs';
-import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
+const fs = require('fs');
+const path = require('path');
+const { v4: uuidv4 } = require('uuid');
+const busboy = require('busboy');
 
-const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
+const uploadsDir = path.join(process.cwd(), 'uploads');
 
-export const config = {
-  api: {
-    bodyParser: {
-      sizeLimit: '10mb',
-    },
-  },
-};
-
-export default async function handler(req, res) {
+async function handler(req, res) {
   // Habilitar CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -33,32 +26,57 @@ export default async function handler(req, res) {
       fs.mkdirSync(uploadsDir, { recursive: true });
     }
 
-    const { file, fileName } = req.body;
+    const bb = busboy({ headers: req.headers });
+    let fileName = '';
+    let fileBuffer = Buffer.alloc(0);
 
-    if (!file) {
-      return res.status(400).json({ error: 'Nenhum arquivo enviado' });
-    }
+    bb.on('file', (fieldname, file, info) => {
+      if (fieldname !== 'image') return;
+      
+      fileName = info.filename;
+      const chunks = [];
 
-    // Converter base64 para buffer
-    const buffer = Buffer.from(file, 'base64');
-    
-    // Gerar nome único
-    const ext = path.extname(fileName);
-    const uniqueName = `${uuidv4()}${ext}`;
-    const filePath = path.join(uploadsDir, uniqueName);
+      file.on('data', (data) => {
+        chunks.push(data);
+      });
 
-    // Salvar arquivo
-    fs.writeFileSync(filePath, buffer);
-
-    // Retornar URL acessível
-    const fileUrl = `/uploads/${uniqueName}`;
-    res.status(200).json({ 
-      success: true, 
-      path: fileUrl,
-      message: 'Arquivo enviado com sucesso'
+      file.on('end', () => {
+        fileBuffer = Buffer.concat(chunks);
+      });
     });
+
+    bb.on('close', () => {
+      if (!fileName || fileBuffer.length === 0) {
+        return res.status(400).json({ error: 'Nenhum arquivo enviado' });
+      }
+
+      try {
+        // Gerar nome único
+        const ext = path.extname(fileName);
+        const uniqueName = `${uuidv4()}${ext}`;
+        const filePath = path.join(uploadsDir, uniqueName);
+
+        // Salvar arquivo
+        fs.writeFileSync(filePath, fileBuffer);
+
+        // Retornar URL acessível
+        const fileUrl = `/uploads/${uniqueName}`;
+        res.status(200).json({ 
+          success: true, 
+          path: fileUrl,
+          message: 'Arquivo enviado com sucesso'
+        });
+      } catch (error) {
+        console.error('Erro ao salvar arquivo:', error);
+        res.status(500).json({ error: error.message });
+      }
+    });
+
+    req.pipe(bb);
   } catch (error) {
-    console.error('Erro ao fazer upload:', error);
+    console.error('Erro:', error);
     res.status(500).json({ error: error.message });
   }
 }
+
+module.exports = handler;
